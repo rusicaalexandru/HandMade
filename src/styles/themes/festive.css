@@ -1,0 +1,46 @@
+/*
+ * FESTIVE
+ * Deep evergreen, burnt orange and antique gold for a cosy winter season.
+ */
+:root[data-theme='festive'] {
+  color-scheme: dark;
+
+  --bg: #13221b;
+  --bg-soft: #182b22;
+  --surface: #1b2f26;
+  --surface-2: #21372c;
+  --header-bg: color-mix(in srgb, var(--bg) 86%, transparent);
+
+  --ink: #f3ecdd;
+  --ink-soft: #c7c2b2;
+  --ink-faint: #9f9b8d;
+
+  --accent: #d4774f;
+  --accent-strong: #e8936b;
+  --accent-soft: #3b2a22;
+  --accent-ink: #1a120d;
+  --secondary: #d7b56a;
+
+  --line: #2f4639;
+  --line-strong: #405a4a;
+
+  --grain: rgba(255, 255, 255, 0.035);
+  --hero-glow:
+    radial-gradient(
+      50% 60% at 18% 15%,
+      rgba(212, 119, 79, 0.17),
+      transparent 70%
+    ),
+    radial-gradient(
+      46% 56% at 86% 4%,
+      rgba(215, 181, 106, 0.14),
+      transparent 70%
+    );
+
+  --badge-available-bg: #263b2e;
+  --badge-available-ink: #bfe0b4;
+  --badge-order-bg: #3d3220;
+  --badge-order-ink: #f0d59b;
+  --badge-sold-bg: #3d2623;
+  --badge-sold-ink: #f0b8ab;
+}

@@ -1,0 +1,34 @@
+/*
+ * ─────────────────────────────────────────────────────────────────────────
+ *  THEME TEMPLATE
+ * ─────────────────────────────────────────────────────────────────────────
+ *  This file is not loaded (the leading underscore keeps it out of the
+ *  automatic theme import). To create your own theme:
+ *
+ *  1. Copy this file to a new name, e.g. my-theme.css (no leading underscore).
+ *  2. Rename the selector below to :root[data-theme='my-theme'].
+ *  3. Change only the tokens you care about — everything else falls back to
+ *     the base theme in _base.css.
+ *  4. Open src/config.ts and set theme: 'my-theme'.
+ *  5. Run `npm run dev` and preview it with ?theme=my-theme if you like.
+ *
+ *  Token groups: surfaces, text, accent, lines, shadows, shape, type,
+ *  effects, availability badges.
+ * ─────────────────────────────────────────────────────────────────────────
+ */
+
+/*
+:root[data-theme='my-theme'] {
+  --bg: #f7f0e4;
+  --surface: #fdf9f1;
+  --ink: #33291f;
+  --ink-soft: #63564a;
+  --accent: #b0522d;
+  --accent-strong: #93401f;
+  --accent-ink: #fffaf3;
+  --line: #dfd1bc;
+  --radius-md: 16px;
+  --font-display: 'Fraunces Variable', Georgia, serif;
+  --grain: rgba(51, 41, 31, 0.045);
+}
+*/

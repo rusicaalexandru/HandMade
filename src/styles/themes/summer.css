@@ -1,0 +1,46 @@
+/*
+ * SUMMER
+ * Sun-washed cream, coral and sea teal, with softer, rounder shapes.
+ */
+:root[data-theme='summer'] {
+  --bg: #fff7e8;
+  --bg-soft: #ffefd3;
+  --surface: #fffdf7;
+  --surface-2: #fff4df;
+
+  --ink: #382d22;
+  --ink-soft: #6c5a48;
+  --ink-faint: #75644f;
+
+  --accent: #b9572c;
+  --accent-strong: #a64a21;
+  --accent-soft: #ffe0c2;
+  --accent-ink: #fffaf5;
+  --secondary: #3f8c8a;
+
+  --line: #f0d9b6;
+  --line-strong: #dfc397;
+
+  --radius-md: 20px;
+  --radius-lg: 34px;
+
+  --grain: rgba(56, 45, 34, 0.03);
+  --hero-glow:
+    radial-gradient(
+      55% 70% at 14% 14%,
+      rgba(217, 113, 63, 0.2),
+      transparent 70%
+    ),
+    radial-gradient(
+      50% 62% at 92% 4%,
+      rgba(63, 140, 138, 0.16),
+      transparent 70%
+    );
+
+  --badge-available-bg: #dcefe8;
+  --badge-available-ink: #236354;
+  --badge-order-bg: #ffedd2;
+  --badge-order-ink: #8a5b1f;
+  --badge-sold-bg: #f8e3dc;
+  --badge-sold-ink: #8a4f3b;
+}

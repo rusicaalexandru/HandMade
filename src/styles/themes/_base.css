@@ -1,0 +1,84 @@
+/*
+ * ─────────────────────────────────────────────────────────────────────────
+ *  BASE THEME
+ * ─────────────────────────────────────────────────────────────────────────
+ *  Every design token lives here. Theme files override only the values they
+ *  want to change; anything left out falls back to these defaults.
+ *
+ *  To make a theme: copy src/styles/themes/_template.css, rename it without
+ *  the leading underscore, change a few values, then pick it in src/config.ts.
+ * ─────────────────────────────────────────────────────────────────────────
+ */
+
+:root {
+  color-scheme: light;
+
+  /* Surfaces */
+  --bg: #faf6ee;
+  --bg-soft: #f1e8d8;
+  --surface: #fffdf8;
+  --surface-2: #f7efe2;
+  --header-bg: color-mix(in srgb, var(--bg) 86%, transparent);
+
+  /* Text */
+  --ink: #2c2721;
+  --ink-soft: #5f574c;
+  --ink-faint: #706052;
+
+  /* Accent */
+  --accent: #a9552f;
+  --accent-strong: #8a401f;
+  --accent-soft: #efd6c4;
+  --accent-ink: #fffaf4;
+  --secondary: #697257;
+
+  /* Lines, shadows */
+  --line: #e2d5c2;
+  --line-strong: #cbb99f;
+  --shadow-sm:
+    0 1px 2px rgba(44, 39, 33, 0.06), 0 4px 14px rgba(44, 39, 33, 0.05);
+  --shadow-md: 0 18px 45px rgba(44, 39, 33, 0.12);
+
+  /* Shape */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+
+  /* Type */
+  --font-display: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+  --font-body:
+    'Work Sans Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
+    sans-serif;
+  --display-weight: 560;
+  --display-tracking: -0.02em;
+  --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+
+  /* Layout */
+  --container: 1180px;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --section-space: clamp(4.5rem, 9vw, 8rem);
+
+  /* Effects */
+  --grain: rgba(51, 41, 31, 0.035);
+  --hero-glow:
+    radial-gradient(
+      60% 70% at 12% 18%,
+      rgba(169, 85, 47, 0.14),
+      transparent 70%
+    ),
+    radial-gradient(
+      48% 58% at 92% 6%,
+      rgba(201, 154, 91, 0.18),
+      transparent 70%
+    );
+  --focus-ring: 2px solid var(--accent);
+
+  /* Availability badges */
+  --badge-available-bg: #e4ecdf;
+  --badge-available-ink: #3d5a35;
+  --badge-order-bg: #f3e7cf;
+  --badge-order-ink: #7a5b22;
+  --badge-sold-bg: #efe1dd;
+  --badge-sold-ink: #8a4a3e;
+}

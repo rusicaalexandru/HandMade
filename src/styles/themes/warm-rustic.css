@@ -1,0 +1,36 @@
+/*
+ * WARM & RUSTIC (default)
+ * Cream paper, terracotta, olive and a little grain.
+ */
+:root[data-theme='warm-rustic'] {
+  --bg: #f7f0e4;
+  --bg-soft: #efe3d1;
+  --surface: #fdf9f1;
+  --surface-2: #f4eadb;
+
+  --ink: #33291f;
+  --ink-soft: #63564a;
+  --ink-faint: #6d5e51;
+
+  --accent: #b0522d;
+  --accent-strong: #93401f;
+  --accent-soft: #ecd2bf;
+  --accent-ink: #fffaf3;
+  --secondary: #6c7457;
+
+  --line: #dfd1bc;
+  --line-strong: #c9b79d;
+
+  --grain: rgba(51, 41, 31, 0.045);
+  --hero-glow:
+    radial-gradient(
+      58% 68% at 12% 18%,
+      rgba(176, 82, 45, 0.16),
+      transparent 70%
+    ),
+    radial-gradient(
+      46% 56% at 92% 8%,
+      rgba(201, 154, 91, 0.22),
+      transparent 70%
+    );
+}
