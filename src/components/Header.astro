@@ -1,0 +1,127 @@
+---
+import Icon from './Icon.astro';
+import { siteConfig } from '../config';
+import { getUI, otherLang, type Lang } from '../i18n/ui';
+import { href } from '../lib/url';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = getUI(lang);
+const nextLang = otherLang(lang);
+
+const navItems = [
+  { href: '#latest', label: t.nav.latest },
+  { href: '#collection', label: t.nav.collection },
+  { href: '#about', label: t.nav.about },
+  { href: '#order', label: t.nav.order },
+  { href: '#contact', label: t.nav.contact },
+];
+
+const homeHref = lang === 'pt' ? href('/pt/') : href('/');
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href={homeHref}>
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none">
+          <circle
+            cx="16"
+            cy="16"
+            r="14"
+            stroke="currentColor"
+            stroke-width="1.5"
+          />
+          <path
+            d="M9.5 21c2.4-6.4 4.6-9.6 6.5-9.6s4.1 3.2 6.5 9.6"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+          ></path>
+          <circle cx="16" cy="17.4" r="2.2" fill="currentColor"></circle>
+        </svg>
+      </span>
+      <span>{siteConfig.brandName}</span>
+    </a>
+
+    <nav class="site-nav" id="site-nav" aria-label={t.nav.main}>
+      {navItems.map((item) => <a href={item.href}>{item.label}</a>)}
+    </nav>
+
+    <div class="header-actions">
+      <a
+        class="lang-link"
+        href={nextLang === 'pt' ? href('/pt/') : href('/')}
+        data-lang-choice={nextLang}
+        hreflang={nextLang === 'pt' ? 'pt-PT' : 'en'}
+        aria-label={t.lang.switchLabel}
+      >
+        {t.lang.short}
+      </a>
+
+      <a
+        class="icon-button"
+        href={siteConfig.contact.instagramUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`${t.contact.instagramCta} (${t.a11y.external})`}
+      >
+        <Icon name="instagram" size={19} />
+      </a>
+
+      <button
+        class="menu-toggle"
+        type="button"
+        data-menu-toggle
+        aria-expanded="false"
+        aria-controls="site-nav"
+        aria-label={t.nav.menu}
+        data-label-open={t.nav.menu}
+        data-label-close={t.nav.closeMenu}
+      >
+        <Icon name="menu" size={20} class="icon-menu" />
+        <Icon name="close" size={20} class="icon-close" />
+      </button>
+    </div>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>(
+    '[data-menu-toggle]',
+  );
+  const nav = document.getElementById('site-nav');
+
+  if (toggle && nav) {
+    const labelOpen = toggle.dataset.labelOpen ?? 'Menu';
+    const labelClose = toggle.dataset.labelClose ?? 'Close menu';
+
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? labelClose : labelOpen);
+      nav.dataset.open = String(open);
+    };
+
+    setOpen(false);
+
+    toggle.addEventListener('click', () => {
+      setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+    });
+
+    nav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setOpen(false));
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') setOpen(false);
+    });
+
+    const desktop = window.matchMedia('(min-width: 861px)');
+    desktop.addEventListener('change', (event) => {
+      if (event.matches) setOpen(false);
+    });
+  }
+</script>

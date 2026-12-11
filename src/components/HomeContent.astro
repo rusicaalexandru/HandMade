@@ -1,0 +1,32 @@
+---
+import Hero from './Hero.astro';
+import LatestWork from './LatestWork.astro';
+import Collection from './Collection.astro';
+import About from './About.astro';
+import HowToOrder from './HowToOrder.astro';
+import Contact from './Contact.astro';
+import { siteConfig } from '../config';
+import { categories, products } from '../lib/content';
+import { latestEntries } from '../lib/images';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const collectionProducts = siteConfig.showSoldProducts
+  ? products
+  : products.filter((product) => product.availability !== 'sold');
+---
+
+<Hero lang={lang} entries={latestEntries} />
+<LatestWork
+  lang={lang}
+  entries={latestEntries}
+  visible={siteConfig.latestVisible}
+/>
+<Collection lang={lang} products={collectionProducts} categories={categories} />
+<About lang={lang} />
+<HowToOrder lang={lang} />
+<Contact lang={lang} />

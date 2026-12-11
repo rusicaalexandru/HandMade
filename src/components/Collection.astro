@@ -1,0 +1,120 @@
+---
+import Icon from './Icon.astro';
+import ProductCard from './ProductCard.astro';
+import { getUI, type Lang } from '../i18n/ui';
+import { pick } from '../i18n/utils';
+import type { Category, Product } from '../lib/content';
+
+interface Props {
+  lang: Lang;
+  products: Product[];
+  categories: Category[];
+}
+
+const { lang, products, categories } = Astro.props;
+const t = getUI(lang);
+
+const categoryName = (id: string) => {
+  const category = categories.find((item) => item.id === id);
+  return category ? pick(category.name, lang) : id;
+};
+---
+
+<section class="section section--soft" id="collection">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">{t.collection.eyebrow}</p>
+      <h2>{t.collection.title}</h2>
+      <p class="lede">{t.collection.intro}</p>
+    </div>
+
+    <div
+      class="collection-toolbar"
+      role="group"
+      aria-label={t.collection.filterLabel}
+      data-filter-toolbar
+    >
+      <button
+        class="filter-button"
+        type="button"
+        data-filter="all"
+        aria-pressed="true"
+      >
+        {t.collection.all}
+      </button>
+      {categories.map((category) => (
+        <button
+          class="filter-button"
+          type="button"
+          data-filter={category.id}
+          aria-pressed="false"
+          title={pick(category.description, lang)}
+        >
+          {pick(category.name, lang)}
+        </button>
+      ))}
+    </div>
+
+    <div class="product-grid" data-product-grid>
+      {products.map((product) => (
+        <ProductCard
+          lang={lang}
+          product={product}
+          categoryName={categoryName(product.category)}
+        />
+      ))}
+    </div>
+
+    <p class="collection-empty" data-collection-empty hidden>
+      {t.collection.empty}
+    </p>
+  </div>
+
+  <dialog id="product-dialog" class="dialog" aria-label={t.collection.viewDetails}>
+    <div class="dialog-shell">
+      <button
+        class="dialog-close"
+        type="button"
+        data-dialog-close
+        aria-label={t.collection.close}
+      >
+        <Icon name="close" size={19} />
+      </button>
+      <div class="dialog-card" data-dialog-body></div>
+    </div>
+  </dialog>
+</section>
+
+<script>
+  const toolbar = document.querySelector<HTMLElement>('[data-filter-toolbar]');
+  const cards = Array.from(
+    document.querySelectorAll<HTMLElement>('[data-product-category]'),
+  );
+  const empty = document.querySelector<HTMLElement>('[data-collection-empty]');
+
+  if (toolbar && cards.length > 0) {
+    const buttons = Array.from(
+      toolbar.querySelectorAll<HTMLButtonElement>('[data-filter]'),
+    );
+
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const filter = button.dataset.filter ?? 'all';
+
+        buttons.forEach((item) => {
+          item.setAttribute('aria-pressed', String(item === button));
+        });
+
+        let visibleCount = 0;
+        cards.forEach((card) => {
+          const show =
+            filter === 'all' || card.dataset.productCategory === filter;
+          card.hidden = !show;
+          if (show) visibleCount += 1;
+        });
+
+        if (empty) empty.hidden = visibleCount > 0;
+      });
+    });
+  }
+</script>

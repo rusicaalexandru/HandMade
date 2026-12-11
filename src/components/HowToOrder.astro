@@ -1,0 +1,57 @@
+---
+import Icon from './Icon.astro';
+import { siteConfig } from '../config';
+import { getUI, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = getUI(lang);
+---
+
+<section class="section section--soft" id="order">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">{t.order.eyebrow}</p>
+      <h2>{t.order.title}</h2>
+      <p class="lede">{t.order.intro}</p>
+    </div>
+
+    <div class="steps-grid">
+      {t.order.steps.map((step, index) => (
+        <article class="step-card">
+          <span class="step-number" aria-hidden="true">
+            {String(index + 1).padStart(2, '0')}
+          </span>
+          <h3>{step.title}</h3>
+          <p>{step.text}</p>
+        </article>
+      ))}
+    </div>
+
+    <div class="faq-list">
+      {t.order.faqs.map((faq) => (
+        <details class="faq-item">
+          <summary>{faq.q}</summary>
+          <div class="faq-answer">
+            <p>{faq.a}</p>
+          </div>
+        </details>
+      ))}
+    </div>
+
+    <div class="order-cta">
+      <a
+        class="button"
+        href={siteConfig.contact.instagramUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <Icon name="instagram" size={17} />
+        {t.order.cta}
+      </a>
+    </div>
+  </div>
+</section>

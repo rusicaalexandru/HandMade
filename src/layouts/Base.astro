@@ -1,0 +1,232 @@
+---
+import '@fontsource-variable/fraunces';
+import '@fontsource-variable/work-sans';
+import '../styles/themes/_base.css';
+import '../styles/global.css';
+
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { siteConfig } from '../config';
+import { getUI, type Lang } from '../i18n/ui';
+import { base, href } from '../lib/url';
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  description?: string;
+  image?: string;
+  noindex?: boolean;
+  preferredLanguageRedirect?: boolean;
+}
+
+const {
+  lang,
+  title,
+  description,
+  image,
+  noindex = false,
+  preferredLanguageRedirect = true,
+} = Astro.props;
+
+const t = getUI(lang);
+const pageTitle =
+  title ?? `${siteConfig.brandName} — ${t.meta.title}`;
+const pageDescription = description ?? t.meta.description;
+
+/* Each CSS file in src/styles/themes/ is loaded automatically. The selected
+   theme is applied with data-theme on <html>. Add a file, pick it in config. */
+const themeModules = import.meta.glob('../styles/themes/[!_]*.css', {
+  eager: true,
+});
+const themeNames = Object.keys(themeModules).map(
+  (path) => path.split('/').pop()?.replace(/\.css$/, '') ?? '',
+);
+
+if (!themeNames.includes(siteConfig.theme)) {
+  throw new Error(
+    `Theme "${siteConfig.theme}" does not exist. Available themes: ${themeNames.join(', ')}. Set theme in src/config.ts.`,
+  );
+}
+
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const homeUrl = new URL(href('/'), Astro.site);
+const ogImage = new URL(image ?? href('/og-cover.jpg'), Astro.site);
+const locale = lang === 'pt' ? 'pt_PT' : 'en_IE';
+const alternateLocale = lang === 'pt' ? 'en_IE' : 'pt_PT';
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: siteConfig.brandName,
+  description: pageDescription,
+  url: canonical.href,
+  image: ogImage.href,
+  sameAs: [siteConfig.contact.instagramUrl],
+  knowsAbout: [
+    'Handmade jewelry',
+    'Crochet',
+    'Knitting',
+    'Textile art',
+  ],
+};
+---
+
+<!doctype html>
+<html
+  lang={lang === 'pt' ? 'pt-PT' : 'en'}
+  data-theme={siteConfig.theme}
+  data-lang={lang}
+  data-base={base}
+>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <link rel="canonical" href={canonical.href} />
+    <link rel="alternate" hreflang="en" href={homeUrl.href} />
+    <link rel="alternate" hreflang="pt-PT" href={new URL(href('/pt/'), Astro.site).href} />
+    <link rel="alternate" hreflang="x-default" href={homeUrl.href} />
+    {noindex && <meta name="robots" content="noindex" />}
+
+    <link rel="icon" type="image/svg+xml" href={href('/favicon.svg')} />
+    <meta name="theme-color" content={siteConfig.themeColor} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteConfig.brandName} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:image" content={ogImage.href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={pageTitle} />
+    <meta property="og:locale" content={locale} />
+    <meta property="og:locale:alternate" content={alternateLocale} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
+    <meta name="twitter:image" content={ogImage.href} />
+    <meta name="twitter:image:alt" content={pageTitle} />
+
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(structuredData)}
+    />
+
+    <script
+      is:inline
+      define:vars={{ isDev: import.meta.env.DEV, themeNames }}
+    >
+      try {
+        if (isDev) {
+          const requested = new URLSearchParams(location.search).get('theme');
+          if (requested && themeNames.includes(requested)) {
+            document.documentElement.dataset.theme = requested;
+          }
+        }
+      } catch {
+        /* Ignore preview errors — production uses the configured theme. */
+      }
+    </script>
+
+    {preferredLanguageRedirect && (
+      <script is:inline define:vars={{ currentLang: lang, basePath: base }}>
+        try {
+          const stored = localStorage.getItem('handmade-lang');
+          if (stored && stored !== currentLang) {
+            location.replace(basePath + (stored === 'pt' ? 'pt/' : ''));
+          }
+        } catch {
+          /* Storage may be unavailable; keep the current language. */
+        }
+      </script>
+    )}
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">{t.nav.skip}</a>
+    <Header lang={lang} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+
+    <script>
+      function setupDialog(dialogId: string, target: string) {
+        const dialog = document.getElementById(
+          dialogId,
+        ) as HTMLDialogElement | null;
+        if (!dialog) return;
+
+        const body = dialog.querySelector<HTMLElement>('[data-dialog-body]');
+        const closeButton = dialog.querySelector<HTMLButtonElement>(
+          '[data-dialog-close]',
+        );
+
+        const open = (templateId: string) => {
+          const template = document.getElementById(
+            templateId,
+          ) as HTMLTemplateElement | null;
+          if (!template || !body) return;
+
+          body.replaceChildren(template.content.cloneNode(true));
+
+          const dialogTitle = body.querySelector<HTMLElement>(
+            '[data-dialog-title]',
+          );
+          if (dialogTitle?.id) {
+            dialog.setAttribute('aria-labelledby', dialogTitle.id);
+          } else {
+            dialog.removeAttribute('aria-labelledby');
+          }
+
+          dialog.showModal();
+          document.body.classList.add('dialog-open');
+          closeButton?.focus();
+        };
+
+        document
+          .querySelectorAll<HTMLElement>(
+            `[data-dialog-target="${target}"]`,
+          )
+          .forEach((trigger) => {
+            trigger.addEventListener('click', () => {
+              open(trigger.dataset.dialogTemplate ?? '');
+            });
+          });
+
+        closeButton?.addEventListener('click', () => dialog.close());
+
+        dialog.addEventListener('click', (event) => {
+          if (event.target === dialog) dialog.close();
+        });
+
+        dialog.addEventListener('close', () => {
+          document.body.classList.remove('dialog-open');
+          body?.replaceChildren();
+        });
+      }
+
+      setupDialog('product-dialog', 'product');
+      setupDialog('latest-dialog', 'latest');
+
+      try {
+        document
+          .querySelectorAll<HTMLAnchorElement>('[data-lang-choice]')
+          .forEach((link) => {
+            link.addEventListener('click', () => {
+              localStorage.setItem(
+                'handmade-lang',
+                link.dataset.langChoice ?? 'en',
+              );
+            });
+          });
+      } catch {
+        /* Language preference is a nice-to-have. */
+      }
+    </script>
+  </body>
+</html>

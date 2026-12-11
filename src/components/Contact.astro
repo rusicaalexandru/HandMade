@@ -1,0 +1,60 @@
+---
+import Icon from './Icon.astro';
+import { siteConfig } from '../config';
+import { getUI, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = getUI(lang);
+
+const whatsappUrl = siteConfig.contact.whatsapp
+  ? `https://wa.me/${siteConfig.contact.whatsapp.replace(/\D/g, '')}`
+  : '';
+---
+
+<section class="section" id="contact">
+  <div class="container">
+    <div class="contact-panel">
+      <p class="eyebrow">{t.contact.eyebrow}</p>
+      <h2>{t.contact.title}</h2>
+      <p class="lede">{t.contact.intro}</p>
+
+      <div class="contact-actions">
+        <a
+          class="button"
+          href={siteConfig.contact.instagramUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <Icon name="instagram" size={18} />
+          {t.contact.instagramCta}
+        </a>
+
+        {siteConfig.contact.email && (
+          <a class="button" href={`mailto:${siteConfig.contact.email}`}>
+            <Icon name="mail" size={18} />
+            {t.contact.emailCta}
+          </a>
+        )}
+
+        {whatsappUrl && (
+          <a
+            class="button"
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Icon name="whatsapp" size={18} />
+            {t.contact.whatsappCta}
+          </a>
+        )}
+      </div>
+
+      <p class="contact-note">{t.contact.instagramNote}</p>
+      <p class="contact-note">{t.contact.responseNote}</p>
+    </div>
+  </div>
+</section>

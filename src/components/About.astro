@@ -1,0 +1,42 @@
+---
+import { Image } from 'astro:assets';
+import { getUI, type Lang } from '../i18n/ui';
+import { aboutPhoto } from '../lib/images';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = getUI(lang);
+---
+
+<section class="section" id="about">
+  <div class="container about-grid">
+    <figure class="about-figure">
+      <div class="about-photo">
+        <Image
+          src={aboutPhoto}
+          alt={t.about.imageAlt}
+          widths={[420, 640, 900]}
+          sizes="(max-width: 980px) 90vw, 40vw"
+          format="webp"
+          quality={84}
+          loading="lazy"
+        />
+      </div>
+    </figure>
+
+    <div class="about-content">
+      <p class="eyebrow">{t.about.eyebrow}</p>
+      <h2>{t.about.title}</h2>
+      <p>{t.about.body1}</p>
+      <p>{t.about.body2}</p>
+      <p class="signature">{t.about.signature}</p>
+
+      <div class="about-chips">
+        {t.about.chips.map((chip) => <span class="chip">{chip}</span>)}
+      </div>
+    </div>
+  </div>
+</section>

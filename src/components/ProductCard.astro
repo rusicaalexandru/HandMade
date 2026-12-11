@@ -1,0 +1,131 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { siteConfig } from '../config';
+import { getUI, type Lang } from '../i18n/ui';
+import { pick } from '../i18n/utils';
+import { formatPriceRange } from '../lib/format';
+import { productImages } from '../lib/images';
+import type { Product } from '../lib/content';
+
+interface Props {
+  lang: Lang;
+  product: Product;
+  categoryName: string;
+}
+
+const { lang, product, categoryName } = Astro.props;
+const t = getUI(lang);
+
+const images = productImages(product.images, product.id);
+const cover = images[0];
+const extraImages = images.slice(1);
+
+const name = pick(product.name, lang);
+const description = pick(product.description, lang);
+const materials = pick(product.materials, lang);
+const price = formatPriceRange(product.priceMin, product.priceMax, lang);
+const availability = t.collection.availabilityLabels[product.availability];
+const isSold = product.availability === 'sold';
+const templateId = `product-tpl-${product.id}`;
+const titleId = `product-title-${product.id}`;
+---
+
+<article class="product-card" data-product-category={product.category}>
+  <div class="product-media">
+    <Image
+      src={cover}
+      alt={name}
+      widths={[380, 600, 860]}
+      sizes="(max-width: 640px) 100vw, (max-width: 980px) 50vw, 33vw"
+      format="webp"
+      quality={82}
+      loading="lazy"
+    />
+    {(!isSold || siteConfig.showSoldBadge) && (
+      <span class={`badge badge--${product.availability}`}>{availability}</span>
+    )}
+  </div>
+
+  <div class="product-body">
+    <span class="product-category">{categoryName}</span>
+    <h3 class="product-name">{name}</h3>
+    <p class="product-price">
+      <span class="visually-hidden">{t.collection.priceLabel}: </span>
+      {price}
+    </p>
+  </div>
+
+  <button
+    class="product-hit"
+    type="button"
+    data-dialog-template={templateId}
+    data-dialog-target="product"
+    aria-label={`${t.collection.viewDetails}: ${name}`}
+  ></button>
+</article>
+
+<template id={templateId}>
+  <div class="product-dialog-grid">
+    <div class="product-dialog-media">
+      <Image
+        src={cover}
+        alt={name}
+        widths={[640, 900, 1200]}
+        sizes="(max-width: 760px) 92vw, 48vw"
+        format="webp"
+        quality={86}
+      />
+      {extraImages.length > 0 && (
+        <div class="product-dialog-thumbs">
+          {extraImages.map((image) => (
+            <Image
+              src={image}
+              alt={name}
+              widths={[240, 360]}
+              sizes="(max-width: 760px) 30vw, 15vw"
+              format="webp"
+              quality={80}
+            />
+          ))}
+        </div>
+      )}
+    </div>
+
+    <div class="product-dialog-body">
+      <p class="dialog-kicker">{categoryName}</p>
+      <h3 class="dialog-title" id={titleId} data-dialog-title>
+        {name}
+      </h3>
+      <p class="dialog-price">
+        <span class="visually-hidden">{t.collection.priceLabel}: </span>
+        {price}
+      </p>
+      <p class="dialog-desc">{description}</p>
+
+      <dl class="dialog-meta">
+        <dt>{t.collection.materials}</dt>
+        <dd>{materials}</dd>
+        <dt>{t.collection.availability}</dt>
+        <dd>{availability}</dd>
+      </dl>
+
+      <div class="dialog-actions">
+        <a
+          class="button"
+          href={siteConfig.contact.instagramUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <Icon name="instagram" size={17} />
+          {isSold ? t.collection.soldCta : t.collection.orderCta}
+        </a>
+      </div>
+
+      <p class="dialog-note">
+        {isSold ? t.collection.soldNote : t.collection.orderNote}
+      </p>
+      <p class="dialog-note">{t.collection.handmadeNote}</p>
+    </div>
+  </div>
+</template>

@@ -1,0 +1,188 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { siteConfig } from '../config';
+import { getUI, type Lang } from '../i18n/ui';
+import { pick } from '../i18n/utils';
+import type { LatestEntry } from '../lib/images';
+
+interface Props {
+  lang: Lang;
+  entries: LatestEntry[];
+  visible: number;
+}
+
+const { lang, entries, visible } = Astro.props;
+const t = getUI(lang);
+
+const extraEntries = entries.slice(visible);
+const hasExtras = extraEntries.length > 0;
+
+const dateFormatter = new Intl.DateTimeFormat(
+  lang === 'pt' ? 'pt-PT' : 'en-GB',
+  { month: 'short', year: 'numeric' },
+);
+
+const titleFor = (entry: LatestEntry) =>
+  pick(entry.title, lang) || entry.autoTitle || t.latest.untitled;
+
+const formattedDate = (entry: LatestEntry) =>
+  entry.date ? dateFormatter.format(new Date(`${entry.date}T12:00:00`)) : '';
+---
+
+<section class="section" id="latest">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">{t.latest.eyebrow}</p>
+      <h2>{t.latest.title}</h2>
+      <p class="lede">{t.latest.intro}</p>
+    </div>
+
+    {entries.length === 0 ? (
+      <p class="latest-empty">{t.latest.empty}</p>
+    ) : (
+      <>
+        <div class="latest-grid">
+          {entries.map((entry, index) => {
+            const title = titleFor(entry);
+            const description = pick(entry.description, lang);
+            const date = formattedDate(entry);
+            const isExtra = index >= visible;
+            const templateId = `latest-tpl-${index}`;
+            const titleId = `latest-title-${index}`;
+
+            return (
+              <>
+                <figure
+                  class="latest-item"
+                  hidden={isExtra}
+                  data-latest-extra={isExtra ? '' : undefined}
+                >
+                  <button
+                    class="latest-card"
+                    type="button"
+                    data-dialog-template={templateId}
+                    data-dialog-target="latest"
+                    aria-label={`${t.latest.view}: ${title}`}
+                  >
+                    <span class="latest-media">
+                      <Image
+                        src={entry.image}
+                        alt={title}
+                        widths={[420, 680, 900]}
+                        sizes="(max-width: 640px) 100vw, (max-width: 980px) 50vw, 33vw"
+                        format="webp"
+                        quality={82}
+                        loading="lazy"
+                      />
+                      {entry.sold && siteConfig.showSoldBadge && (
+                        <span class="latest-badge">{t.latest.sold}</span>
+                      )}
+                    </span>
+                  </button>
+                  <figcaption class="latest-caption">
+                    <span class="latest-title">{title}</span>
+                    {date && (
+                      <time class="latest-date" datetime={entry.date ?? ''}>
+                        {date}
+                      </time>
+                    )}
+                  </figcaption>
+                </figure>
+
+                <template id={templateId}>
+                  <div class="lightbox">
+                    <div class="lightbox-media">
+                      <Image
+                        src={entry.image}
+                        alt={title}
+                        widths={[800, 1200, 1600]}
+                        sizes="92vw"
+                        format="webp"
+                        quality={86}
+                      />
+                    </div>
+                    <div class="lightbox-caption">
+                      <h3 class="lightbox-title" id={titleId} data-dialog-title>
+                        {title}
+                      </h3>
+                      <div class="lightbox-meta">
+                        {date && (
+                          <time datetime={entry.date ?? ''}>{date}</time>
+                        )}
+                        {entry.sold && siteConfig.showSoldBadge && (
+                          <span class="badge badge--sold">{t.latest.sold}</span>
+                        )}
+                      </div>
+                      {description && (
+                        <p class="lightbox-desc">{description}</p>
+                      )}
+                    </div>
+                  </div>
+                </template>
+              </>
+            );
+          })}
+        </div>
+
+        {hasExtras && (
+          <div class="latest-more">
+            <button
+              class="button button--ghost"
+              type="button"
+              data-latest-toggle
+              aria-expanded="false"
+              data-show-more={t.latest.showMore}
+              data-show-less={t.latest.showLess}
+            >
+              <span data-latest-toggle-label>{t.latest.showMore}</span>
+              <Icon name="arrow" size={16} />
+            </button>
+          </div>
+        )}
+      </>
+    )}
+  </div>
+
+  <dialog id="latest-dialog" class="dialog" aria-label={t.latest.view}>
+    <div class="dialog-shell dialog-shell--lightbox">
+      <button
+        class="dialog-close"
+        type="button"
+        data-dialog-close
+        aria-label={t.latest.close}
+      >
+        <Icon name="close" size={19} />
+      </button>
+      <div class="dialog-card" data-dialog-body></div>
+    </div>
+  </dialog>
+</section>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>(
+    '[data-latest-toggle]',
+  );
+  const extras = Array.from(
+    document.querySelectorAll<HTMLElement>('[data-latest-extra]'),
+  );
+
+  if (toggle && extras.length > 0) {
+    const label = toggle.querySelector<HTMLElement>(
+      '[data-latest-toggle-label]',
+    );
+    const showMore = toggle.dataset.showMore ?? 'Show more';
+    const showLess = toggle.dataset.showLess ?? 'Show less';
+
+    toggle.addEventListener('click', () => {
+      const expanded = toggle.getAttribute('aria-expanded') === 'true';
+
+      extras.forEach((item) => {
+        item.hidden = expanded;
+      });
+
+      toggle.setAttribute('aria-expanded', String(!expanded));
+      if (label) label.textContent = expanded ? showMore : showLess;
+    });
+  }
+</script>

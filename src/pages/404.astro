@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import { getUI } from '../i18n/ui';
+import { href } from '../lib/url';
+
+const lang = 'en' as const;
+const t = getUI(lang);
+---
+
+<Base
+  lang={lang}
+  title={`${t.notFound.title} — 404`}
+  noindex
+  preferredLanguageRedirect={false}
+>
+  <div class="not-found">
+    <div class="container not-found-inner">
+      <span class="not-found-code" aria-hidden="true">404</span>
+      <h1>{t.notFound.title}</h1>
+      <p class="lede">{t.notFound.text}</p>
+      <a class="button" href={href('/')}>{t.notFound.cta}</a>
+    </div>
+  </div>
+</Base>
