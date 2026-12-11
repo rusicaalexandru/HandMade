@@ -1,0 +1,178 @@
+[
+  {
+    "id": "terracotta-bloom-earrings",
+    "category": "jewelry",
+    "name": {
+      "en": "Terracotta Bloom Earrings",
+      "pt": "Brincos Flor de Terracota"
+    },
+    "priceMin": 18,
+    "priceMax": 24,
+    "images": ["terracotta-bloom-earrings.jpg"],
+    "description": {
+      "en": "Hand-shaped clay petals on light brass hoops. Each pair is formed and sanded by hand, so the surface pattern is never repeated.",
+      "pt": "Pétalas de argila moldadas à mão em argolas leves de latão. Cada par é formado e lixado à mão, por isso o padrão da superfície nunca se repete."
+    },
+    "materials": {
+      "en": "Polymer clay, brass findings",
+      "pt": "Argila polimérica, ferragens de latão"
+    },
+    "availability": "available",
+    "featured": true,
+    "dateAdded": "2026-12-09"
+  },
+  {
+    "id": "sea-glass-pendant",
+    "category": "jewelry",
+    "name": {
+      "en": "Sea Glass Pendant",
+      "pt": "Pendente Vidro do Mar"
+    },
+    "priceMin": 28,
+    "priceMax": 36,
+    "images": ["sea-glass-pendant.jpg"],
+    "description": {
+      "en": "A piece of tumbled sea glass wrapped in recycled silver and hung on an adjustable chain. The glass is collected locally and left as close to its found shape as possible.",
+      "pt": "Um pedaço de vidro do mar polido, envolvido em prata reciclada e suspenso numa corrente ajustável. O vidro é recolhido localmente e mantém o mais possível a forma em que foi encontrado."
+    },
+    "materials": {
+      "en": "Recycled silver, sea glass",
+      "pt": "Prata reciclada, vidro do mar"
+    },
+    "availability": "available",
+    "featured": true,
+    "dateAdded": "2026-11-15"
+  },
+  {
+    "id": "woven-cuff-bracelet",
+    "category": "jewelry",
+    "name": {
+      "en": "Woven Cuff Bracelet",
+      "pt": "Pulseira Trançada"
+    },
+    "priceMin": 22,
+    "priceMax": 30,
+    "images": ["woven-cuff-bracelet.jpg"],
+    "description": {
+      "en": "A soft, adjustable cuff braided from waxed cotton cord with a single brass bead. Choose your colour when you message me.",
+      "pt": "Uma pulseira macia e ajustável, trançada em fio de algodão encerado, com uma conta de latão. Escolhe a cor quando me enviares mensagem."
+    },
+    "materials": {
+      "en": "Waxed cotton cord, brass",
+      "pt": "Fio de algodão encerado, latão"
+    },
+    "availability": "made-to-order",
+    "featured": false,
+    "dateAdded": "2026-09-19"
+  },
+  {
+    "id": "botanical-stacking-rings",
+    "category": "jewelry",
+    "name": {
+      "en": "Botanical Stacking Rings",
+      "pt": "Anéis Botânicos Empilháveis"
+    },
+    "priceMin": 16,
+    "priceMax": 22,
+    "images": ["botanical-stacking-rings.jpg"],
+    "description": {
+      "en": "Three slim rings with a hand-stamped leaf motif. Wear them together or apart — each ring is sized to order.",
+      "pt": "Três anéis finos com um motivo de folha estampado à mão. Usa-os juntos ou separados — cada anel é feito à tua medida."
+    },
+    "materials": {
+      "en": "Sterling silver",
+      "pt": "Prata de lei"
+    },
+    "availability": "available",
+    "featured": false,
+    "dateAdded": "2026-10-21"
+  },
+  {
+    "id": "crochet-market-bag",
+    "category": "textiles",
+    "name": {
+      "en": "Crochet Market Bag",
+      "pt": "Saco de Mercado em Croché"
+    },
+    "priceMin": 35,
+    "priceMax": 48,
+    "images": ["crochet-market-bag.jpg"],
+    "description": {
+      "en": "A roomy crochet bag in recycled cotton, with a reinforced base and long handles. It folds small but carries the whole market.",
+      "pt": "Um saco de croché espaçoso em algodão reciclado, com base reforçada e pegas compridas. Dobra-se pequeno mas leva o mercado todo."
+    },
+    "materials": {
+      "en": "Recycled cotton yarn",
+      "pt": "Fio de algodão reciclado"
+    },
+    "availability": "available",
+    "featured": true,
+    "dateAdded": "2026-12-03"
+  },
+  {
+    "id": "cloud-knit-beanie",
+    "category": "textiles",
+    "name": {
+      "en": "Cloud Knit Beanie",
+      "pt": "Gorro Tricotado Nuvem"
+    },
+    "priceMin": 24,
+    "priceMax": 32,
+    "images": ["cloud-knit-beanie.jpg"],
+    "description": {
+      "en": "A soft merino-blend beanie with a deep ribbed brim. This colourway is sold, but similar ones can be made to order.",
+      "pt": "Um gorro macio em mistura de merino com uma dobra canelada. Esta cor está esgotada, mas posso fazer outras por encomenda."
+    },
+    "materials": {
+      "en": "Merino wool blend",
+      "pt": "Mistura de lã merino"
+    },
+    "availability": "sold",
+    "featured": false,
+    "dateAdded": "2026-11-02"
+  },
+  {
+    "id": "sunrise-wall-hanging",
+    "category": "textiles",
+    "name": {
+      "en": "Sunrise Wall Hanging",
+      "pt": "Tapeçaria Amanhecer"
+    },
+    "priceMin": 45,
+    "priceMax": 65,
+    "images": ["sunrise-wall-hanging.jpg"],
+    "description": {
+      "en": "A woven wall hanging in warm morning tones, finished with a handmade wooden dowel and a soft fringe. Each one is woven freehand.",
+      "pt": "Uma tapeçaria tecida em tons quentes de manhã, com uma vara de madeira feita à mão e franjas macias. Cada uma é tecida à mão livre."
+    },
+    "materials": {
+      "en": "Cotton, jute, wooden dowel",
+      "pt": "Algodão, juta, vara de madeira"
+    },
+    "availability": "sold",
+    "featured": true,
+    "dateAdded": "2026-11-24"
+  },
+  {
+    "id": "linen-patchwork-scarf",
+    "category": "textiles",
+    "name": {
+      "en": "Linen Patchwork Scarf",
+      "pt": "Lenço Retalhos de Linho"
+    },
+    "priceMin": 30,
+    "priceMax": 42,
+    "images": ["linen-patchwork-scarf.jpg"],
+    "description": {
+      "en": "A lightweight scarf pieced from linen offcuts, with hand-stitched seams and a raw edge. A quiet way to use every last piece of fabric.",
+      "pt": "Um lenço leve feito de restos de linho, com costuras cosidas à mão e bainha crua. Uma forma calma de aproveitar cada pedaço de tecido."
+    },
+    "materials": {
+      "en": "Linen, cotton thread",
+      "pt": "Linho, fio de algodão"
+    },
+    "availability": "sold",
+    "featured": false,
+    "dateAdded": "2026-10-08"
+  }
+]

@@ -1,0 +1,93 @@
+[
+  {
+    "file": "2026-12-10-terracotta-bloom-earrings.jpg",
+    "title": {
+      "en": "Terracotta Bloom Earrings",
+      "pt": "Brincos Flor de Terracota"
+    },
+    "description": {
+      "en": "A new pair from the December batch — each petal is shaped and sanded by hand.",
+      "pt": "Um novo par da série de dezembro — cada pétala é moldada e lixada à mão."
+    }
+  },
+  {
+    "file": "2026-12-03-crochet-market-bag.jpg",
+    "title": {
+      "en": "Crochet Market Bag",
+      "pt": "Saco de Mercado em Croché"
+    },
+    "description": {
+      "en": "Soft recycled cotton, roomy enough for the Saturday market.",
+      "pt": "Algodão reciclado macio, com espaço para o mercado de sábado."
+    }
+  },
+  {
+    "file": "2026-11-24-sunrise-wall-hanging.jpg",
+    "title": {
+      "en": "Sunrise Wall Hanging",
+      "pt": "Tapeçaria Amanhecer"
+    },
+    "description": {
+      "en": "Warm morning tones, woven freehand over a wooden dowel. This one has already found a home.",
+      "pt": "Tons quentes de manhã, tecidos à mão livre sobre uma vara de madeira. Esta já encontrou uma casa."
+    },
+    "sold": true
+  },
+  {
+    "file": "2026-10-08-linen-patchwork-scarf.jpg",
+    "title": {
+      "en": "Linen Patchwork Scarf",
+      "pt": "Lenço Retalhos de Linho"
+    },
+    "description": {
+      "en": "Every last linen offcut found a place in this one.",
+      "pt": "Cada resto de linho encontrou o seu lugar neste lenço."
+    },
+    "sold": true
+  },
+  {
+    "file": "2026-10-21-botanical-stacking-rings.jpg",
+    "title": {
+      "en": "Botanical Stacking Rings",
+      "pt": "Anéis Botânicos Empilháveis"
+    },
+    "description": {
+      "en": "Three slim silver bands with a hand-stamped leaf motif.",
+      "pt": "Três aros finos de prata com um motivo de folha estampado à mão."
+    }
+  },
+  {
+    "file": "2026-09-19-woven-cuff-bracelet.jpg",
+    "title": {
+      "en": "Woven Cuff Bracelet",
+      "pt": "Pulseira Trançada"
+    },
+    "description": {
+      "en": "Waxed cotton cord, braided by hand around a single brass bead.",
+      "pt": "Fio de algodão encerado, trançado à mão em torno de uma conta de latão."
+    }
+  },
+  {
+    "file": "2026-09-02-sea-glass-pendant.jpg",
+    "title": {
+      "en": "Sea Glass Pendant",
+      "pt": "Pendente Vidro do Mar"
+    },
+    "description": {
+      "en": "Locally collected sea glass, wrapped in recycled silver.",
+      "pt": "Vidro do mar recolhido localmente, envolvido em prata reciclada."
+    }
+  },
+  {
+    "file": "2026-08-16-cloud-knit-beanie.jpg",
+    "title": {
+      "en": "Cloud Knit Beanie",
+      "pt": "Gorro Tricotado Nuvem"
+    },
+    "description": {
+      "en": "A soft merino blend with a deep ribbed brim. This colourway is sold.",
+      "pt": "Uma mistura macia de merino com uma dobra canelada. Esta cor está esgotada."
+    },
+    "sold": true
+  }
+]

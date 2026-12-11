@@ -1,0 +1,24 @@
+[
+  {
+    "id": "jewelry",
+    "name": {
+      "en": "Jewelry",
+      "pt": "Joalharia"
+    },
+    "description": {
+      "en": "Small-batch pieces in silver, brass and natural stone.",
+      "pt": "Peças em pequenas séries em prata, latão e pedra natural."
+    }
+  },
+  {
+    "id": "textiles",
+    "name": {
+      "en": "Textiles",
+      "pt": "Têxteis"
+    },
+    "description": {
+      "en": "Crochet, knit and woven pieces for everyday warmth.",
+      "pt": "Peças de croché, tricô e tecelagem para o dia a dia."
+    }
+  }
+]
